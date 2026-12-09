@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateRun,pace,summary,daysTo} from './training.js';
+test('pace uses weighted total and rounds seconds',()=>{assert.equal(pace(30,5),'6:00');assert.equal(pace(29.99,5),'6:00');assert.equal(summary([{km:5,minutes:30},{km:10,minutes:55}]).pace,'5:40')});
+test('reject invalid distance, dates, and duration',()=>{assert.throws(()=>validateRun({date:'2026-02-31',km:5,minutes:30}));assert.throws(()=>validateRun({date:'2026-12-01',km:0,minutes:30}));assert.throws(()=>validateRun({date:'2026-12-01',km:5,minutes:-1}));assert.equal(validateRun({date:'2026-12-01',km:'5',minutes:'30'}).km,5)});
+test('race countdown is calendar-day based',()=>{assert.equal(daysTo('2027-04-04',new Date(2027,3,3,23)),1);assert.equal(daysTo('2027-04-04',new Date(2027,3,5)),0)});
